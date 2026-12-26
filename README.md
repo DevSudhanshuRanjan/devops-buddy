@@ -1,65 +1,52 @@
-# 1. Project Title
+# DevOps Buddy
 
-## DevOps Buddy
+Learn Git and GitHub through short lessons, then check what you remember with quizzes. [DevOps Buddy](https://devops-buddy.vercel.app/) tracks your progress so you can pick up where you left off.
 
-DevOps Buddy is an interactive learning platform built to help students and engineers learn practical DevOps topics such as Git, GitHub, CI/CD, containers, and deployment workflows through lessons, quizzes, and progress tracking.
+![DevOps Buddy landing page with the learning and module shortcuts](docs/screenshots/home.png)
 
-### Team Members
-- Sudhanshu Ranjan - Frontend, Backend, Deployment
-- Vaishnavi Joshi - CI/CD Pipeline, GitHub Actions, Documentation
+## Take your first lesson
 
-# 2. Problem Statement
+1. Scroll down the home page to see the learning path. **Version Control** is the active module. The other modules are marked as coming soon.
+2. Choose **Start Learning Free** and sign in with Google.
+3. Open **Version Control** on the dashboard and start with **What is Version Control?**
+4. Work through the lessons, take a quiz and review the summary. Open **Progress** to see how much you’ve completed.
 
-Many beginners struggle to learn DevOps in a structured and practical way because most resources are fragmented across blogs, videos, and tool documentation. The problem this project solves is the lack of a single, guided platform that combines theory, practical module flow, quiz validation, and deployment-ready engineering practices.
+## Where progress goes
 
-DevOps Buddy addresses this by providing:
-- Structured module-based learning content
-- Progress tracking for each user
-- Integrated authentication and profile-based experience
-- CI/CD aligned development and deployment workflow
+The React client loads lesson content from `src/data/lessons.js`. The Express API handles Google sign-in, quiz submissions and progress updates. MongoDB stores the account and learning records.
 
-# 3. Architecture Diagram (image required)
+![How the frontend, Express API and database fit together](screenshots/architecture-diagram.png)
 
-![Architecture Diagram](./screenshots/architecture-diagram.png)
+## Run locally
 
-# 4. CI/CD Pipeline Explanation
+Use Node.js 22.18 or newer, npm and MongoDB. Copy `backend/.env.example` to `backend/.env` and set `MONGODB_URI` and `JWT_SECRET`.
 
-This project uses GitHub Actions as the CI pipeline and Vercel Git integration for deployment.
+For sign-in, set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Use `http://localhost:5000/auth/google/callback` for both `GOOGLE_CALLBACK_URL` and the redirect URI on your Google OAuth client. Keep `SERVER_URL` at `http://localhost:5000` and `CLIENT_URL` at `http://localhost:3000`.
 
-### Pipeline Stages
-- Build Stage: Installs dependencies and builds the frontend application.
-- Test Stage: Runs tests and lint checks to ensure code quality.
-- Deploy Stage: Deployment is triggered from Vercel integration for the main branch after pipeline success.
+Start the API from the repository root.
 
-### Quality Gates Included
-- ESLint checks for frontend and backend code standards
-- Frontend production build verification
-- Backend Jest test suite execution
+```sh
+cd backend
+npm ci
+npm run dev
+```
 
-# 5. Git Workflow Used
+In a second terminal at the repository root, start the frontend on the port configured above.
 
-- Main branch is used as the stable production branch.
-- Feature work is developed in separate feature branches.
-- Changes are integrated through pull requests.
-- CI checks must pass before merge to keep main branch stable.
+```sh
+npm ci
+npm run dev -- --port 3000
+```
 
-# 6. Tools Used
+Open [localhost:3000](http://localhost:3000). The client uses port 5000 for the API on localhost. Set `VITE_BACKEND_URL` if you run the backend elsewhere.
 
-- React 19
-- Vite
-- Tailwind CSS v4
-- Lucide React
-- Node.js
-- Express.js
-- MongoDB Atlas
-- Passport Google OAuth
-- GitHub Actions
-- Vercel
-- Git and GitHub
+| Directory | Command | Purpose |
+| --- | --- | --- |
+| Repository root | `npm run lint` | Check the client source with ESLint |
+| Repository root | `npm run build` | Build the frontend in `dist/` |
+| `backend/` | `npm test` | Run the Jest suite |
+| `backend/` | `npm run test:coverage` | Report test coverage |
 
-# 7. Screenshots
-### Pipeline Success
-![Pipeline Success](./screenshots/pipeline-success.png)
+## Delivery pipeline
 
-### Deployment Output
-![Deployment Output](./screenshots/deployment-output.png)
+The [GitHub Actions runs](https://github.com/DevSudhanshuRanjan/devops-buddy/actions) show the build, test and deployment stages. See the [pipeline screenshot](screenshots/pipeline-success.png) and [Vercel deployment](screenshots/deployment-output.png) for an example.
